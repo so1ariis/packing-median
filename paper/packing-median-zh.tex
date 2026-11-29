@@ -1,0 +1,172 @@
+% Compile with XeLaTeX. This source contains full analytic proofs, not Lean formalization.
+\documentclass[UTF8,11pt,fontset=windows]{ctexart}
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\hypersetup{hidelinks}
+\setlength{\parskip}{0.45em}
+\setlength{\parindent}{0pt}
+\title{分离点的尖锐线性势界与多中心距离和}
+\author{}
+\date{2026年11月29日}
+\begin{document}
+\maketitle
+短篇研究稿 · 供同行复核 · 2026年11月29日
+
+\subsection*{摘要}
+对平面上两两距离至少1的有限点集，本文给出截断线性势和的最佳上界3−√3。关键是一个五点圆盘引理：五个分离点若均在闭单位圆盘内，到圆心的距离和至少4。由此得到单中心五点值的严格下界，并确定自由选择m个分离点及s个中心时，所有m≤4s的最近中心距离和最小值、最优簇大小模式及簇大小稳定性。证明为初等解析证明，不依赖数值优化或三角格全局最优性假设。
+
+关键词：平面分离点；距离和；圆盘堆积；截断线性势；自由中心。
+
+\section*{1 问题和精确公式}
+称点集为分离点集，若任意两点的欧氏距离至少1。对整数m≥0、s≥1，允许A点和中心B点均在整个平面内自由选择，定义：
+
+\[
+F(m,s)=\inf_{A,B}\sum_{i=1}^{m}\min_{1\leq j\leq s}\|A_i-B_j\|,\qquad \|A_i-A_j\|\geq1\ (i\ne j)
+\]
+单中心值记为f(k)=F(k,1)，并置f(0)=0。平移后可将单中心固定在原点。本文研究的是分离点本身也可变化的几何极值问题；通常k-median问题则给定需求点。
+
+\subsection*{定理1 精确值与最优簇大小}
+m≤s时F(m,s)=0；对其余m≤4s，有下式。第一式还对m=3s+1成立。
+
+\[
+F(m,s)=\sqrt3\left\lfloor\frac{m-s}{2}\right\rfloor+((m-s)\bmod2),\qquad s\leq m\leq3s
+\]
+\[
+F(m,s)=m-3s+s\sqrt3,\qquad3s\leq m\leq4s
+\]
+把每个A点指派给任一最近中心，称其为该中心的簇。对s≤m≤3s+1，写m−s=2t+e，e∈\{0,1\}。任一最优指派均使用全部s个中心，且忽略中心编号后，只有以下簇大小模式：
+
+e=0：t个三点簇和s−t个单点簇。e=1：一个两点簇、t个三点簇和s−t−1个单点簇；或一个四点簇、t−1个三点簇和s−t个单点簇。仅保留计数非负的情形。
+
+对3s≤m≤4s，任一最优指派恰有4s−m个三点簇与m−3s个四点簇。所有陈述对并列最近中心的任意指派都成立。
+
+\subsection*{定理2 尖锐截断线性势界}
+对任意有限分离点集和任意P∈R²，下式成立，其中x\_+=max(x,0)。常数最佳，单位等边三角形的中心及下文的四点菱形中心均取等。
+
+\[
+\sum_i(1-\|A_i-P\|)_+\leq3-\sqrt3
+\]
+文献定位。所有点对距离和的极值已有较早研究，包括Horváth的工作及Temesvári的距离幂和推广[1]；后者的目标函数是所有点对距离幂之和。Ruda在讨论形状系统紧致性的论文中已定义到自由参考点的距离和[2，第216页定义14]。二阶矩圆盘堆积由Graham-Sloane[3]和Chow[4]研究。本文的具体线性势界与多中心精确公式须与这些背景区分；不主张首次提出距离和堆积问题。
+
+归一化势(1−r)\_+/(3−√3)可视为直径1圆盘堆积的Blichfeldt gauge，径向势方法框架是经典的[5]。截至本稿检索，尚未确认定理1、定理2及下面五点圆盘引理的直接已有出处；这不是穷尽性优先权确认，本文暂不使用“首次发现”的表述。
+
+\section*{2 单中心基本值与五点圆盘引理}
+\subsection*{引理3 最小值存在与小点数值}
+\[
+f(1)=0,\qquad f(2)=1,\qquad f(3)=\sqrt3,\qquad f(4)=1+\sqrt3
+\]
+固定中心为原点。在费用不超过任一可行上界L的配置中，每个点都在闭圆盘B\_L内。分离条件闭，费用连续，故紧次水平集保证f(k)取得最小值。前两个值由三角不等式及重合构造得到。
+
+对任意固定三点，取其几何中位点P。若P是某个顶点，费用至少2。否则三个方向单位向量之和为0，故两两夹角为120度。将半径排序为x≤y≤z；最短两条半径的端点互距至少1，所以：
+
+\[
+x^2+xy+y^2\geq1,\qquad (x+2y)^2=3(x^2+xy+y^2)+(y-x)(y+2x)\geq3
+\]
+总费用至少x+2y≥√3，单位等边三角形取等。
+
+对四个严格凸位置的点A,B,C,D，令对角线交于X，记XA=a、XC=c、XB=b、XD=d，u=a+c、v=b+d。由余弦定理展开并消去角度项，得：
+
+\[
+cd\,AB^2+ad\,BC^2+ab\,CD^2+bc\,DA^2=uv(ac+bd)
+\]
+四边长至少1，权重之和为uv，所以ac+bd≥1。再由ac+bd≤(u²+v²)/4，得u²+v²≥4。分离条件还给出u,v≥1，故uv≥u+v−1。令T=u+v，则4≤u²+v²≤(T−1)²+1，因而T≥1+√3。到任意中心的距离和至少为对角线和u+v。
+
+若四点不是严格凸位置，可取D位于另外三点的凸包内。D位于边界时有一对相反射线；D位于内部时，三条射线的角间隔都不超过π且和为2π，至少一个不小于120度。相应两端点互距至少√3，剩余一对点互距至少1，两次三角不等式给出同一下界。四点(±1/2,0)、(0,±√3/2)及原点实现1+√3。证毕。
+
+\subsection*{引理4 圆盘的点数与五点距离和}
+开单位圆盘内最多有五个分离点；闭单位圆盘内的任意五个分离点，到圆心的距离和至少4。
+
+证明。若有点位于圆心，其他点的半径至少1，相应结论立即成立。否则按极角排序。对两条正半径r≥t、角间隔θ≤π/3，余弦定理给出：
+
+\[
+d^2=r^2+t^2-2rt\cos\theta\leq r^2+t^2-rt=r^2-t(r-t)\leq r^2
+\]
+开单位圆盘若含至少六点，会有相邻角间隔≤π/3，导致点距小于1，矛盾。该论证也说明任意六个或更多分离点的最大半径至少1。
+
+现设五点均在闭单位圆盘内且所有半径r\_i>0。每个相邻角间隔θ\_i≥π/3，否则上述余弦估计严格小于1。由Σθ\_i=2π，又有θ\_i≤2π/3。对相邻两半径r,t，写S=r+t。点距至少1给出S≥1；若S=1，正半径迫使θ=π，与θ≤2π/3矛盾。因此S>1。由(1−r)(1−t)≥0，得rt≥S−1，所以：
+
+\[
+1\leq d^2\leq1+(S-1)^2-2(S-1)\cos\theta,\qquad S\geq1+2\max\{\cos\theta,0\}
+\]
+cos在[π/3,π/2]为凹函数，位于端点弦上方；θ≥π/2时下式右边非正。因此对π/3≤θ≤2π/3：
+
+\[
+\max\{\cos\theta,0\}\geq\frac{3}{\pi}\left(\frac{\pi}{2}-\theta\right)
+\]
+沿五个相邻点对求和，每条半径被计数两次，得到：
+
+\[
+2\sum_{i=1}^{5}r_i\geq5+2\sum_{i=1}^{5}\max\{\cos\theta_i,0\}\geq5+\frac{6}{\pi}\left(\frac{5\pi}{2}-2\pi\right)=8
+\]
+故距离和至少4；圆心加四个单位圆上的正方形顶点取等。证毕。
+
+\subsection*{推论5 严格五点间隙与两个全局下包络}
+令epsilon=f(5)−(2+√3)，a=√3/2、delta=1−a、beta=2−√3=2delta。令e\_k在正偶数k时为1，在奇数k时为0，并定义h(k)=a(k−1)+delta·e\_k。则：
+
+\[
+\varepsilon>0,\qquad f(k)\geq k-3+\sqrt3\quad(k\geq1)
+\]
+\[
+f(k)=h(k)\ (1\leq k\leq4),\qquad f(k)\geq h(k)+\beta\ (k\geq5)
+\]
+仿射下界仅在k=3,4处取等；对k≥5，其间隙至少epsilon。证明：在五点最优配置中，若最大半径R≤1，引理4给出费用≥4>2+√3；若R>1，删除最远点后，引理3给出费用≥R+1+√3>2+√3。最小值取得保证epsilon严格为正。
+
+k≥6时最远半径至少1，删除该点得f(k)−f(k−1)≥1。由f(5)=2+√3+epsilon递推得第一个下包络及其严格性。h在1至4处等于已知值，h(5)+beta=2+√3；此后h的增量交替为1和√3−1，均不超过1，故第二个下包络也成立。证毕。
+
+\subsection*{定理2的证明}
+只计算半径严格小于1的点，数目q≤5。q=0时势和为0；q=1,2时势和至多1；q=3,4时由引理3，势和至多3−√3；q=5时由引理4，势和至多1。单位等边三角形及四点菱形取等，因此常数最佳。证毕。
+
+\section*{3 多中心精确值、分类与稳定性}
+\subsection*{命题6 精确簇分解}
+\[
+F(m,s)=\min_{k_1+\cdots+k_s=m}\sum_{j=1}^{s}f(k_j),\qquad k_j\geq0
+\]
+证明。最近中心指派的每簇费用至少为相应f值，给出下界。反向，取每簇的最优配置，将簇平移至足够远，使跨簇点距至少1且每点以本簇中心为严格最近中心，即实现上界。拆分有限，单中心最小值取得，故F也取得最小值。证毕。
+
+\subsection*{定理1的证明}
+m≤s时把每个点放在一个中心上即可。现设s≤m≤3s+1，m−s=2t+e。对任意最近中心指派，设q为非空簇数、v为正偶数大小簇数。推论5给出总费用至少a(m−q)+delta·v。若q=s，则v与m−s同奇偶，所以v≥e，下界为a(m−s)+delta·e=t√3+e。若q<s，费用至少a(m−s+1)，严格大于目标值，因为a>delta。
+
+e=0时用t个三点簇和s−t个单点簇达到下界。e=1且t≤s−1时用一个两点簇、t个三点簇及单点簇；剩余边界t=s，即m=3s+1，改用一个四点簇和s−1个三点簇。由推论5，任一至少5点的簇产生正间隙，故取等时仅用大小1至4且v=e。总簇数与总点数方程给出定理中列出的全部模式。
+
+对3s≤m≤4s，记c=3−√3。推论5给出任意非空簇费用至少k−c，所以总费用至少m−cq≥m−cs。取4s−m个三点簇和m−3s个四点簇达到下界。取等时必须q=s，且每簇都在仿射下界上取等，故仅有三点与四点簇。定理得证。
+
+\subsection*{推论7 簇大小稳定性}
+设某配置费用为F(m,s)+eta，最近中心指派中有z个空簇和B个大小至少5的簇。在s≤m≤3s+1内：
+
+\[
+\eta\geq(2-\sqrt3)B+(\sqrt3-1)z
+\]
+证明。逐簇下界给出eta≥az+delta(v−e)+beta·B。z=0时v−e为非负偶数；z≥1时v−e≥−1，故az+delta(v−e)≥(a−delta)z。合并即得。若eta<beta，则B=z=0；额外两个偶数簇也会产生2delta=beta的损失，因此簇大小已是定理1的最优模式。
+
+在3s≤m≤4s内，再设L为大小1或2的簇数，则有下式；逐簇减去k−c即可证明。
+
+\[
+\eta\geq(3-\sqrt3)z+(2-\sqrt3)L+\varepsilon B
+\]
+这里epsilon>0已获证明，但未给出有效数值下界；稳定性只涉及簇大小，不涉及坐标接近程度。
+
+\subsection*{推论8 固定平均簇大小的两段凸包}
+令G为离散点(k,f(k))的下凸包，即对有限支持的非负权重、在总质量1且均值ρ的条件下取加权费用的下确界。推论5给出两条全局支撑线，以大小1和3、大小3和4分别混合即可取等，所以：
+
+\[
+G(\rho)=\frac{\sqrt3}{2}(\rho-1)\ (1\leq\rho\leq3),\qquad G(\rho)=\rho-3+\sqrt3\ (3\leq\rho\leq4)
+\]
+3处左右斜率分别为√3/2和1。在1≤m/s≤3时，0≤F(m,s)−sG(m/s)≤delta；在3≤m/s≤4时差为0。这直接给出该范围的固定比例极限，无需一般凸包截断定理。
+
+\section*{4 范围与待研究问题}
+若分离阈值改为ell>0，所有距离费用乘以ell；若还要求中心彼此至少相距ell，最优值仍不变，因为达到上界的簇可平移分开。本文未求出f(5)的精确值，也未确定平均簇大小超过4时的完整相图。
+
+本短稿保留核心精确结果及完整证明；任意维数和正幂费用的一般截断、整数舍入和高密度渐近可另文讨论。首次发现地位仍待进一步文献核查及独立同行复核。本稿并非Lean形式化证书。
+
+\section*{参考文献}
+[1] Á. Temesvári. Távolságok hatványösszegének extrémumáról. Matematikai Lapok 25 (1974), 329-342. 尤其第329页定义及第342页德文摘要。https://real-j.mtak.hu/9373/
+
+[2] M. Ruda. Alakzatrendszerek tömörségével kapcsolatos vizsgálatok. MTA Matematikai és Fizikai Tudományok Osztályának Közleményei 23(3-4), 203-237. 仓储标年1977，正文页脚标1974；第216页定义14。https://real.mtak.hu/188009/
+
+[3] R. L. Graham and N. J. A. Sloane. Penny-packing and two-dimensional codes. Discrete \& Computational Geometry 5 (1990), 1-11. https://doi.org/10.1007/BF02187775
+
+[4] T. Y. Chow. Penny-packings with minimal second moments. Combinatorica 15 (1995), 151-158. https://timothychow.net/penny.pdf
+
+[5] G. Fejes Tóth, F. Fodor and V. Vígh. The packing density of the n-dimensional cross-polytope. 作者预印本，2014年7月25日，第2节。https://www.math.u-szeged.hu/\textasciitilde{}vigvik/preprints/blichfeldt.pdf
+
+\end{document}

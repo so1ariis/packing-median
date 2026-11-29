@@ -1,0 +1,16 @@
+{
+  "exact_arithmetic": "Z[sqrt(3)], comparisons by integer squares",
+  "dp_cases_including_m_le_s": 3320,
+  "maximum_s_dp": 40,
+  "maximum_m_dp": 160,
+  "low_regime_count_patterns": 4133,
+  "high_regime_count_patterns": 1088,
+  "maximum_s_patterns": 16,
+  "symbolic_identities": {
+    "quadrilateral_weighted_distance_identity": true,
+    "triangle_radius_identity": true,
+    "five_point_edge_gap": "2*(1-r)*(1-t)*(1+cos(theta))"
+  },
+  "all_checks_passed": true,
+  "limitations": "Checks finite consequences and algebra only; not independent peer review, a global numerical optimization certificate, or Lean formalization."
+}

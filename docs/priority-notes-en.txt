@@ -1,0 +1,102 @@
+PRIORITY AND LITERATURE NOTES
+Search date: November 29, 2026
+Scope: targeted public-web searches, backward citation tracing, and selected
+original-text comparisons. This is not an exhaustive priority certification.
+
+1. Conclusions
+
+No direct prior source was identified for the five-point disk lemma, the sharp
+truncated linear-potential constant 3-sqrt(3), or the exact free-center formulas
+for m <= 4s. This negative search result does not establish first discovery.
+The paper therefore uses the neutral formulation "we prove" and makes no
+international-first or guaranteed-originality claim.
+
+The general free-reference-point distance objective and the Blichfeldt gauge
+framework are earlier ideas. Small one-center values f(1),...,f(4) were already
+present in the project's original materials and are treated as preparatory
+results. The strict five-point gap, cluster-size stability, and convex-envelope
+formulas are consequences of the core argument, rather than separate claims
+of unrelated breakthroughs.
+
+2. Original-text comparisons
+
+Temesvari (1974)
+  A. Temesvari, Tavolsagok hatvanyosszegenek extremumarol,
+  Matematikai Lapok 25 (1974), 329-342.
+  https://real-j.mtak.hu/9373/
+  The complete 14-page article was obtained. Its definition on printed p.329
+  and German summary on p.342 were also visually inspected. The objective is
+  the sum over all pairs |A_i-A_j|^nu for up to seven separated planar points.
+  It is not inf_P sum_i |A_i-P|. At nu=2 there is a centroid identity linking
+  pairwise squared distances and second moments; no identical identity applies
+  at nu=1. Its references lead to Horvath's 1969 article, which was not obtained.
+
+Ruda
+  M. Ruda, Alakzatrendszerek tomorsegevel kapcsolatos vizsgalatok,
+  volume 23(3-4), 203-237.
+  https://real.mtak.hu/188009/
+  Definition 14 on printed p.216 explicitly gives
+      s_3(H_n) = inf_x sum_i rho(x,p_i).
+  This is an antecedent for a free-reference-point distance sum. Definitions
+  on p.217 also discuss nearest measurement-point distances, but the inspected
+  passages do not state this note's exact constants or its two freely chosen
+  point sets with the same separation constraint. This is a local comparison,
+  not an exhaustive exclusion of every consequence of the article.
+  Bibliographic discrepancy: the repository lists 1977, whereas the printed
+  footer states 1974. The final publication year needs further verification.
+
+Tolgyesi and Benedikti
+  https://real.mtak.hu/199792/
+  https://real.mtak.hu/199795/
+  Tolgyesi's 12-page text and the relevant definitions and references in
+  Benedikti were checked. "Floating measurement points" are representatives
+  moving inside their respective shapes, with an all-pairs distance-sum
+  objective. They are not the nearest freely chosen service centers here.
+
+Second-moment penny packing
+  Graham and Sloane (1990): https://doi.org/10.1007/BF02187775
+  Chow (1995): https://timothychow.net/penny.pdf
+  Both concern second moments. Chow distinguishes optimization within the
+  triangular lattice from optimization without the lattice restriction.
+  The official abstract, introduction, and objective (1.1) of the new preprint
+  https://arxiv.org/abs/2611.29844
+  were also checked; it was submitted on November 23, 2026 and concerns
+  second moments. Its global optimality claims were not validated or used.
+
+Blichfeldt gauges
+  G. Fejes Toth, F. Fodor, V. Vigh, author preprint dated July 25, 2014:
+  https://www.math.u-szeged.hu/~vigvik/preprints/blichfeldt.pdf
+  Section 2 supplies the classical radial-gauge framework and displayed
+  quadratic gauges. It cites G. Fejes Toth and W. Kuperberg,
+  Blichfeldt's density bound revisited, Math. Ann. 295 (1993), 721-727:
+  https://doi.org/10.1007/BF01444913
+  Publisher metadata were checked, but the complete 1993 text was not obtained.
+  The functions displayed in the later paper do not establish the absence of
+  the present linear potential from the earlier article or other literature.
+
+3. Search coverage and remaining gaps
+
+The search used two public search indexes, English and Chinese queries, exact
+constants and equivalent numerical values, model-specific terms, Hungarian
+titles, German summaries, and backward references. Representative executed
+queries and source-reading statuses are in priority-evidence.json.
+
+Remaining gaps include full MathSciNet/zbMATH records and reviews, the complete
+1993 Blichfeldt article, Horvath's 1969 article, and unindexed book exercises
+and non-English historical literature. Domain-limited public searches of
+mathematical databases are not equivalent to searching their full databases.
+
+The local original journal PDFs are not redistributed in this repository.
+Links and research-file hashes are supplied for provenance instead.
+
+4. Publication wording
+
+Appropriate: "We prove a sharp truncated linear-potential inequality and derive
+exact free-center distance sums for mean cluster size at most four."
+
+Not established: "first introduction of the problem," "first proof worldwide,"
+"exhaustive literature search completed," or "guaranteed originality."
+
+This file is an English summary of the accompanying Chinese audit. The English
+manuscript is a translation of the Chinese short note, with minor wording
+clarifications and the same results and analytic proof chain.

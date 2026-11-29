@@ -1,0 +1,112 @@
+{
+  "date": "2026-11-29",
+  "priority_confirmed": false,
+  "scope": "Targeted public-web search, backward citation tracing and selected original-text comparison. Not an exhaustive database or priority certification.",
+  "claim_status": [
+    [
+      "到自由参考点的距离和这一目标",
+      "Ruda，第216页定义14",
+      "已有背景；不列为首创"
+    ],
+    [
+      "径向势 / Blichfeldt gauge框架",
+      "Fejes Tóth–Fodor–Vígh，第2节；追溯1993年论文",
+      "已有方法；不列为首创"
+    ],
+    [
+      "f(1)至f(4)的基本值",
+      "本项目原材料已含相关结论；本稿补完整证明",
+      "前置结果；不主张本轮首次发现"
+    ],
+    [
+      "五个分离点位于闭单位圆盘时Σr_i≥4",
+      "Temesvári的目标为所有点对幂和；未见本引理直接陈述",
+      "候选具体结果；优先权未确认"
+    ],
+    [
+      "Σ(1−r_i)_+≤3−√3，常数最佳",
+      "经典gauge框架与本势不同；1993年原文未完整取得",
+      "候选具体结果；存在重要检索缺口"
+    ],
+    [
+      "f(5)>2+√3与全局仿射下界",
+      "五点圆盘引理及四点值的推论",
+      "推论；不与核心引理重复计算贡献"
+    ],
+    [
+      "所有m≤4s的F(m,s)精确公式及模式",
+      "旧文涉及距离和、最近邻函数等；未见同一自由多中心公式",
+      "候选具体结果；优先权未确认"
+    ],
+    [
+      "稳定性与[1,4]下凸包公式",
+      "上述离散单中心下包络的后果",
+      "配套推论；不把凸化工具本身称为创新"
+    ]
+  ],
+  "representative_executed_queries": [
+    "minimum first moment separated points planar packing",
+    "five points unit disk sum distances center minimum four",
+    "\"sum of distances to the origin\" \"minimum\" \"packing\"",
+    "\"sum of distances\" \"mutual distances\" \"at least 1\" minimum",
+    "\"packing\" \"3-\\sqrt{3}\" / \"packing\" \"1.267949\"",
+    "Blichfeldt linear radial gauge function packing",
+    "\"Blichfeldt\" \"linear\" \"gauge\" plane",
+    "\"Távolságok hatványösszegének extrémumáról\"",
+    "\"Távolságok összegére vonatkozó egy minimum problémáról\"",
+    "\"Tölgyesi\" \"Egy elhelyezési\"",
+    "\"五个点\" \"单位圆\" \"距离之和\"",
+    "\"四个点\" \"距离\" \"1+√3\""
+  ],
+  "evidence": [
+    {
+      "id": "E1",
+      "url": "https://real-j.mtak.hu/9373/",
+      "read": "Complete article pp.329-342; definition p.329 and German summary p.342 visually inspected.",
+      "conclusion": "Pairwise powers, not the one-center first moment."
+    },
+    {
+      "id": "E2",
+      "url": "https://real.mtak.hu/188009/",
+      "read": "Definitions 13-16 and surrounding discussion pp.216-217; definition14 visually inspected.",
+      "conclusion": "Free-reference-point distance sum is prior background; exact present constants/formulas not identified in inspected passage."
+    },
+    {
+      "id": "E3",
+      "url": "https://real.mtak.hu/199792/",
+      "read": "12-page text via archive; objective pp.333-335.",
+      "conclusion": "Floating measurement points inside shapes with all-pairs objective."
+    },
+    {
+      "id": "E4",
+      "url": "https://arxiv.org/html/2611.29844v1",
+      "read": "Official abstract, introduction and objective eq.(1.1); not validating global classification.",
+      "conclusion": "Second-moment objective."
+    },
+    {
+      "id": "E5",
+      "url": "https://doi.org/10.1007/BF01444913",
+      "read": "Publisher metadata only; complete text not obtained.",
+      "conclusion": "Unresolved priority-search gap."
+    },
+    {
+      "id": "E6",
+      "url": "https://www.math.u-szeged.hu/~vigvik/preprints/blichfeldt.pdf",
+      "read": "Section2 definition and displayed gauge functions.",
+      "conclusion": "Classical Blichfeldt framework."
+    }
+  ],
+  "local_source_sha256": {
+    "Temesvari1974.pdf": "b92b201206805b84c4397d5482186385451fe8f78fb9f6e268119f835761df51",
+    "Ruda1977.pdf": "44bff61e22f9925c8a8ef4ce9ac61e9fd117b5473d3f28273d2131171f4e21cc"
+  },
+  "short_note_sha256": "89d9917a8155e5272cca2fb505f7dc8d7dab111e24bfd07ff03b4fe8ebd69aa0",
+  "unresolved": [
+    "Full MathSciNet/zbMATH records and reviews",
+    "Complete 1993 Blichfeldt article",
+    "Original Horvath1969 article",
+    "Unindexed books/exercises and non-English old literature"
+  ],
+  "external_actions": "No contacts, purchase or publication.",
+  "short_note_hash_scope": "Original Chinese TeX before Git line-ending normalization; published files will be hashed separately in publication-manifest.json."
+}

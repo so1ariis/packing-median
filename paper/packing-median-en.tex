@@ -1,0 +1,246 @@
+% English translation of the Chinese short note, with the same results and proofs.
+% Build with: tectonic packing-median-en.tex
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=23mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\pos}[1]{(#1)_+}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{0.2em}
+\title{Sharp Linear-Potential Bounds and Free-Center Distance Sums\protect\\ for Separated Planar Points}
+\author{}
+\date{November 29, 2026\\\small Research draft for independent review}
+\begin{document}
+\maketitle
+\begin{abstract}
+For finite planar point sets with mutual distances at least one, we prove the sharp bound $3-\sqrt3$ for the sum of truncated linear potentials. The key observation is a five-point disk lemma: if five separated points lie in a closed unit disk, their distances from its center sum to at least four. It implies a strict lower bound for the five-point one-center problem and determines the minimum nearest-center distance sum when both the $m$ separated points and the $s$ centers are freely chosen, for every $m\leq4s$. We also classify the optimal cluster sizes and give quantitative bounds for deviations in cluster size. The proofs are elementary and analytic; they do not use numerical optimization or assume that a globally optimal configuration lies in the triangular lattice.
+\end{abstract}
+\noindent\textbf{Keywords.} Separated planar points; distance sums; disk packing; truncated linear potential; free centers.
+
+\section{The problem and the exact formulas}
+A finite planar point set is \emph{separated} if any two of its points are at distance at least one. For integers $m\geq0$ and $s\geq1$, let
+\begin{equation}\label{eq:F}
+ F(m,s)=\inf_{A,B}\sum_{i=1}^{m}\min_{1\leq j\leq s}\norm{A_i-B_j},
+ \qquad \norm{A_i-A_j}\geq1\quad(i\ne j),
+\end{equation}
+where the demand points $A_i$ and centers $B_j$ are all free to vary in $\R^2$. Put $f(k)=F(k,1)$ and $f(0)=0$. By translation, the center in the one-center problem may be fixed at the origin. Unlike the usual $k$-median problem, the demand points here are variables as well.
+
+\begin{theorem}[Exact values and optimal cluster sizes]\label{thm:exact}
+For $m\leq s$, one has $F(m,s)=0$. For the remaining values with $m\leq4s$,
+\begin{align}
+ F(m,s)&=\sqrt3\left\lfloor\frac{m-s}{2}\right\rfloor
+             +\bigl((m-s)\bmod2\bigr),&&s\leq m\leq3s,\label{eq:low}\\
+ F(m,s)&=m-3s+s\sqrt3,&&3s\leq m\leq4s.\label{eq:high}
+\end{align}
+Formula \eqref{eq:low} remains valid at $m=3s+1$.
+
+Assign each demand point to any nearest center, and call the points assigned to a center its cluster. For $s\leq m\leq3s+1$, write $m-s=2t+e$, where $e\in\{0,1\}$. Every optimal assignment uses all $s$ centers. Up to relabeling the centers, its cluster sizes have exactly the following forms:
+\begin{itemize}
+ \item If $e=0$: $t$ triples and $s-t$ singletons.
+ \item If $e=1$: either one pair, $t$ triples, and $s-t-1$ singletons; or one quadruple, $t-1$ triples, and $s-t$ singletons.
+\end{itemize}
+Only patterns with nonnegative counts are retained. For $3s\leq m\leq4s$, every optimal assignment has $4s-m$ triples and $m-3s$ quadruples. These statements hold for every choice of assignment when nearest centers are tied.
+\end{theorem}
+
+\begin{theorem}[Sharp truncated linear-potential bound]\label{thm:potential}
+For every finite separated point set and every $P\in\R^2$,
+\begin{equation}\label{eq:potential}
+ \sum_i\pos{1-\norm{A_i-P}}\leq3-\sqrt3,
+\end{equation}
+where $x_+=\max\{x,0\}$. The constant is best possible. Equality is attained by a unit equilateral triangle with $P$ at its center, and by the four-point rhombus described below with $P$ at its center.
+\end{theorem}
+
+\paragraph{Relation to earlier work.}
+Extremal sums of all pairwise distances have a substantial history, including work of Horv\'ath and Temesv\'ari's extension to powers of pairwise distances~\cite{Temesvari}. Ruda explicitly defined the sum of distances to a free reference point~\cite[p.~216, Definition~14]{Ruda}. Second-moment penny-packing problems were studied by Graham and Sloane~\cite{GrahamSloane} and by Chow~\cite{Chow}. The specific linear-potential bound and free-center formulas here should be distinguished from those backgrounds; we do not claim to introduce distance-sum packing problems.
+
+The normalized potential $(1-r)_+/(3-\sqrt3)$ is a Blichfeldt gauge for packings of disks of diameter one. The radial-gauge framework is classical~\cite{FejesTothFodorVigh}. Our targeted search has not identified a direct prior source for Theorems~\ref{thm:exact} and~\ref{thm:potential} or for the five-point disk lemma below. This is not an exhaustive priority determination, and no first-discovery claim is made.
+
+\section{One-center values and the five-point disk lemma}
+\begin{lemma}[Attainment and small cardinalities]\label{lem:small}
+Each $f(k)$ is attained, and
+\begin{equation}\label{eq:small}
+ f(1)=0,\qquad f(2)=1,\qquad f(3)=\sqrt3,\qquad f(4)=1+\sqrt3.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Fix the center at the origin. If the total cost is at most a feasible upper bound $L$, each point lies in the closed disk of radius $L$. The separation constraints are closed and the cost is continuous. Compact sublevel sets therefore give attainment. The first two values follow from the triangle inequality and configurations with a center coinciding with a point.
+
+For three fixed points, choose a geometric median $P$. If $P$ is a vertex, the cost is at least two. Otherwise, the three unit direction vectors sum to zero, so their pairwise angles are $120$ degrees. Order the radii as $x\leq y\leq z$. The endpoints of the two shortest radii are separated, hence
+\[
+ x^2+xy+y^2\geq1,\qquad
+ (x+2y)^2=3(x^2+xy+y^2)+(y-x)(y+2x)\geq3.
+\]
+The cost is at least $x+2y\geq\sqrt3$. A unit equilateral triangle attains equality.
+
+For four points $A,B,C,D$ in strictly convex position and in cyclic order, let their diagonals meet at $X$. Write $XA=a$, $XC=c$, $XB=b$, $XD=d$, $u=a+c$, and $v=b+d$. Expanding by the cosine rule and canceling the angular terms yields
+\begin{equation}\label{eq:diagonal}
+ cd\,AB^2+ad\,BC^2+ab\,CD^2+bc\,DA^2=uv(ac+bd).
+\end{equation}
+The four side lengths are at least one and the sum of the weights is $uv$, giving $ac+bd\geq1$. Since $ac+bd\leq(u^2+v^2)/4$, we have $u^2+v^2\geq4$. Separation also gives $u,v\geq1$, so $uv\geq u+v-1$. With $T=u+v$,
+\[
+ 4\leq u^2+v^2\leq(T-1)^2+1,
+\]
+and consequently $T\geq1+\sqrt3$. The sum of distances to any center is at least the diagonal sum $u+v$.
+
+If the four points are not in strictly convex position, choose $D$ in the convex hull of the other three. If $D$ is on its boundary, two of the rays from $D$ are opposite. If $D$ is in its interior, the three angular gaps are at most $\pi$ and sum to $2\pi$, so one gap is at least $120$ degrees. The corresponding two endpoints are at distance at least $\sqrt3$, and the remaining pair is at distance at least one. Two applications of the triangle inequality give the same lower bound. Finally, the points $(\pm1/2,0)$ and $(0,\pm\sqrt3/2)$, with center at the origin, attain $1+\sqrt3$.
+\end{proof}
+
+\begin{lemma}[Disk cardinality and the five-point distance sum]\label{lem:disk}
+An open unit disk contains at most five separated points. If five separated points lie in a closed unit disk, the sum of their distances from its center is at least four.
+\end{lemma}
+\begin{proof}
+If one point is the center, every other point has radius at least one, and the corresponding conclusions are immediate. Otherwise, order the points by polar angle. For positive radii $r\geq t$ and angular gap $\theta\leq\pi/3$, the cosine rule gives
+\begin{equation}\label{eq:angle}
+ d^2=r^2+t^2-2rt\cos\theta
+ \leq r^2+t^2-rt=r^2-t(r-t)\leq r^2.
+\end{equation}
+Six or more points in an open unit disk would have an adjacent angular gap at most $\pi/3$, forcing a distance less than one. The same argument shows that any set of at least six separated points has maximum radius at least one, relative to any center.
+
+Now suppose that five points lie in the closed unit disk and all their radii $r_i$ are positive. Each consecutive angular gap $\theta_i$ is at least $\pi/3$: a smaller gap makes the estimate in \eqref{eq:angle} strictly less than one. Because $\sum_i\theta_i=2\pi$, each gap is also at most $2\pi/3$.
+
+For two adjacent radii $r,t$, put $S=r+t$. Separation gives $S\geq1$. If $S=1$, positive radii force $\theta=\pi$, contrary to $\theta\leq2\pi/3$. Thus $S>1$. The inequality $(1-r)(1-t)\geq0$ gives $rt\geq S-1$. Since $1+\cos\theta\geq0$,
+\begin{equation}\label{eq:S}
+ 1\leq d^2\leq1+(S-1)^2-2(S-1)\cos\theta,
+ \qquad S\geq1+2\max\{\cos\theta,0\}.
+\end{equation}
+On $[\pi/3,\pi/2]$, cosine is concave and lies above its endpoint chord. For $\theta\geq\pi/2$, the right side below is nonpositive. Hence, throughout $[\pi/3,2\pi/3]$,
+\[
+ \max\{\cos\theta,0\}\geq\frac3\pi\left(\frac\pi2-\theta\right).
+\]
+Summing \eqref{eq:S} over the five consecutive pairs counts each radius twice:
+\[
+ 2\sum_{i=1}^{5}r_i
+ \geq5+2\sum_{i=1}^{5}\max\{\cos\theta_i,0\}
+ \geq5+\frac6\pi\left(\frac{5\pi}{2}-2\pi\right)=8.
+\]
+This proves the claim. Equality is attained by the center together with the four vertices of a square inscribed in the unit circle.
+\end{proof}
+
+\begin{corollary}[A strict five-point gap and two global lower envelopes]\label{cor:envelopes}
+Set
+\[
+ \varepsilon=f(5)-(2+\sqrt3),\qquad
+ a=\frac{\sqrt3}{2},\qquad \delta=1-a,\qquad \beta=2-\sqrt3=2\delta.
+\]
+For $k\geq1$, let $e_k$ be one when $k$ is even and zero when $k$ is odd, and put $h(k)=a(k-1)+\delta e_k$. Then
+\begin{gather}
+ \varepsilon>0,\qquad f(k)\geq k-3+\sqrt3\quad(k\geq1),\label{eq:affine}\\
+ f(k)=h(k)\quad(1\leq k\leq4),\qquad
+ f(k)\geq h(k)+\beta\quad(k\geq5).\label{eq:h}
+\end{gather}
+Equality in \eqref{eq:affine} holds only at $k=3,4$. For $k\geq5$, the gap in that inequality is at least $\varepsilon$.
+\end{corollary}
+\begin{proof}
+In an optimal five-point configuration, let $R$ be the maximum radius. If $R\leq1$, Lemma~\ref{lem:disk} gives cost at least $4>2+\sqrt3$. If $R>1$, deleting a farthest point and using Lemma~\ref{lem:small} gives cost at least $R+1+\sqrt3>2+\sqrt3$. Attainment makes $\varepsilon$ strictly positive.
+
+For $k\geq6$, a farthest point has radius at least one. Deleting it gives $f(k)-f(k-1)\geq1$. Starting with $f(5)=2+\sqrt3+\varepsilon$ proves \eqref{eq:affine} and its strictness for $k\geq5$; the smaller cases follow from \eqref{eq:small}. Also, $h$ agrees with $f$ at $1,2,3,4$, and $h(5)+\beta=2+\sqrt3$. Its later increments alternate between $1$ and $\sqrt3-1$, both at most one. This proves \eqref{eq:h}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:potential}]
+Only points at radius strictly less than one contribute. Their number $q$ is at most five. If $q=0$, the sum is zero. For $q=1,2$, it is at most one. For $q=3,4$, Lemma~\ref{lem:small} bounds it by $3-\sqrt3$. For $q=5$, Lemma~\ref{lem:disk} bounds it by one. The equilateral triangle and four-point rhombus attain $3-\sqrt3$.
+\end{proof}
+
+\section{Exact multicenter values, classification, and stability}
+\begin{proposition}[Exact cluster decomposition]\label{prop:clusters}
+\begin{equation}\label{eq:clusters}
+ F(m,s)=\min_{\substack{k_1+\cdots+k_s=m\\ k_j\geq0}}
+                  \sum_{j=1}^{s}f(k_j).
+\end{equation}
+\end{proposition}
+\begin{proof}
+In any nearest-center assignment, the cost of a cluster is at least its corresponding $f$-value, giving the lower bound. Conversely, take an optimal configuration for each cluster size and translate the clusters sufficiently far apart. Intercluster point distances are then at least one, and each point is strictly closer to its own center than to the other centers. This realizes the upper bound. There are finitely many size vectors, and every one-center minimum is attained, so $F(m,s)$ is attained as well.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:exact}]
+If $m\leq s$, place each demand point at a center. Now let $s\leq m\leq3s+1$ and $m-s=2t+e$. In any nearest-center assignment, let $q$ be the number of nonempty clusters and $v$ the number of positive even-sized clusters. Corollary~\ref{cor:envelopes} gives total cost at least $a(m-q)+\delta v$. If $q=s$, then $v$ has the same parity as $m-s$, so $v\geq e$. The bound is therefore
+\[
+ a(m-s)+\delta e=t\sqrt3+e.
+\]
+If $q<s$, the cost is at least $a(m-s+1)$, strictly greater than the target since $a>\delta$.
+
+When $e=0$, use $t$ triples and $s-t$ singletons. When $e=1$ and $t\leq s-1$, use one pair, $t$ triples, and the remaining singletons. At the remaining boundary $t=s$, or $m=3s+1$, use one quadruple and $s-1$ triples. These constructions attain the bound. By \eqref{eq:h}, every cluster of size at least five creates a positive gap. Equality thus requires sizes in $\{1,2,3,4\}$ and $v=e$. The equations for the total number of clusters and points give precisely the listed patterns.
+
+For $3s\leq m\leq4s$, put $c=3-\sqrt3$. Each nonempty cluster of size $k$ costs at least $k-c$ by \eqref{eq:affine}. Thus the total is at least $m-cq\geq m-cs$. A construction with $4s-m$ triples and $m-3s$ quadruples attains it. Equality requires $q=s$ and equality in \eqref{eq:affine} for every cluster, allowing only triples and quadruples. The counts follow.
+\end{proof}
+
+\begin{corollary}[Cluster-size stability]\label{cor:stability}
+Suppose a configuration has cost $F(m,s)+\eta$. In a nearest-center assignment, let $z$ be the number of empty clusters and $B$ the number of clusters of size at least five. For $s\leq m\leq3s+1$,
+\begin{equation}\label{eq:stabilitylow}
+ \eta\geq(2-\sqrt3)B+(\sqrt3-1)z.
+\end{equation}
+If $\eta<\beta$, its cluster sizes already have an optimal pattern from Theorem~\ref{thm:exact}.
+
+For $3s\leq m\leq4s$, also let $L$ count clusters of size one or two. Then
+\begin{equation}\label{eq:stabilityhigh}
+ \eta\geq(3-\sqrt3)z+(2-\sqrt3)L+\varepsilon B.
+\end{equation}
+\end{corollary}
+\begin{proof}
+In the lower range, the cluster bounds give
+$\eta\geq az+\delta(v-e)+\beta B$. If $z=0$, then $v-e$ is a nonnegative even integer. If $z\geq1$, then $v-e\geq-1$, and $az+\delta(v-e)\geq(a-\delta)z$. This proves \eqref{eq:stabilitylow}. If $\eta<\beta$, then $B=z=0$. An additional two even-sized clusters would cost $2\delta=\beta$, so $v=e$, giving an optimal size pattern. In the upper range, subtract $k-c$ from each nonempty cluster cost and use Corollary~\ref{cor:envelopes}. Sizes one or two have gap at least $\beta$, sizes at least five have gap at least $\varepsilon$, and each empty cluster costs $c$ relative to the baseline. This proves \eqref{eq:stabilityhigh}.
+\end{proof}
+Although $\varepsilon>0$ is proved, no explicit numerical lower bound for it is given. These stability statements concern cluster sizes, not the geometric proximity of point coordinates.
+
+\begin{corollary}[Two segments of the lower convex envelope]\label{cor:hull}
+Let $G(\rho)$ be the infimum of $\sum_k\lambda_k f(k)$ over finitely supported nonnegative weights with $\sum_k\lambda_k=1$ and $\sum_k k\lambda_k=\rho$, where $k$ ranges over the nonnegative integers. Then
+\begin{align}
+ G(\rho)&=\frac{\sqrt3}{2}(\rho-1),&&1\leq\rho\leq3,\label{eq:Glow}\\
+ G(\rho)&=\rho-3+\sqrt3,&&3\leq\rho\leq4.\label{eq:Ghigh}
+\end{align}
+Its left and right slopes at three are $\sqrt3/2$ and one. Moreover,
+\[
+ 0\leq F(m,s)-sG(m/s)\leq\delta\quad(1\leq m/s\leq3),
+\]
+and the difference is zero for $3\leq m/s\leq4$.
+\end{corollary}
+\begin{proof}
+Corollary~\ref{cor:envelopes} gives the global supporting lines $a(k-1)$ and $k-c$; both also lie below $f(0)=0$. Mixing sizes one and three, or three and four, attains these bounds on their respective intervals. The finite-size error follows directly from Theorem~\ref{thm:exact}. This also yields the fixed-ratio limit in the stated range, without requiring a general convex-envelope truncation theorem.
+\end{proof}
+
+\section{Scope and further questions}
+If the separation threshold is $\ell>0$, all distance costs are multiplied by $\ell$. Requiring the centers themselves to have mutual distances at least $\ell$ leaves the optimum unchanged, since the clusters in the upper-bound constructions can be translated apart. We have not determined the exact value of $f(5)$ or the complete behavior when the mean cluster size exceeds four.
+
+This note retains the core exact results and their full proofs. General truncation principles in arbitrary dimension and for positive powers of distance, integer rounding, and high-density asymptotics can be considered separately. Priority remains subject to further literature checks and independent review. This manuscript is an analytic proof, not a Lean formalization certificate.
+
+\begin{thebibliography}{9}
+\bibitem{Temesvari}
+\'A. Temesv\'ari,
+\emph{T\'avols\'agok hatv\'any\"osszeg\'enek extr\'emum\'ar\'ol},
+Matematikai Lapok \textbf{25} (1974), 329--342.
+See the definition on p.~329 and the German summary on p.~342.
+\url{https://real-j.mtak.hu/9373/}.
+
+\bibitem{Ruda}
+M. Ruda,
+\emph{Alakzatrendszerek t\"om\"ors\'eg\'evel kapcsolatos vizsg\'alatok},
+MTA Matematikai \'es Fizikai Tudom\'anyok Oszt\'aly\'anak K\"ozlem\'enyei
+\textbf{23}(3--4), 203--237.
+The repository lists 1977, whereas the printed footer states 1974; the year requires bibliographic verification. See p.~216, Definition~14.
+\url{https://real.mtak.hu/188009/}.
+
+\bibitem{GrahamSloane}
+R. L. Graham and N. J. A. Sloane,
+\emph{Penny-packing and two-dimensional codes},
+Discrete \& Computational Geometry \textbf{5} (1990), 1--11.
+\url{https://doi.org/10.1007/BF02187775}.
+
+\bibitem{Chow}
+T. Y. Chow,
+\emph{Penny-packings with minimal second moments},
+Combinatorica \textbf{15} (1995), 151--158.
+\url{https://timothychow.net/penny.pdf}.
+
+\bibitem{FejesTothFodorVigh}
+G. Fejes T\'oth, F. Fodor, and V. V\'igh,
+\emph{The packing density of the $n$-dimensional cross-polytope},
+author preprint dated July 25, 2014, Section~2.
+\url{https://www.math.u-szeged.hu/~vigvik/preprints/blichfeldt.pdf}.
+\end{thebibliography}
+\end{document}

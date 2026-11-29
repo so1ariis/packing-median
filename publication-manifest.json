@@ -1,0 +1,92 @@
+{
+  "date": "2026-11-29",
+  "status": "Research draft; first-discovery status unconfirmed",
+  "english_pdf": {
+    "pages": 5,
+    "engine": "Tectonic 0.17.0",
+    "all_pages_visually_inspected": true,
+    "unresolved_references": false,
+    "overfull_boxes": false
+  },
+  "finite_verification": {
+    "python": "3.10.11",
+    "sympy": "1.11.1",
+    "all_checks_passed": true,
+    "dp_cases": 3320,
+    "low_count_patterns": 4133,
+    "high_count_patterns": 1088
+  },
+  "files": [
+    {
+      "path": ".gitattributes",
+      "bytes": 121,
+      "sha256": "ed234c4fa4c6de44dd31dea45e9c65d00fb761ee849fcaa2e0cbcd9297ae7eca"
+    },
+    {
+      "path": ".gitignore",
+      "bytes": 70,
+      "sha256": "55a8d4e92b4b55ab58b35899c8668e8b9e00e464aa17d614af16883d446aca90"
+    },
+    {
+      "path": "docs/priority-audit-zh.pdf",
+      "bytes": 150110,
+      "sha256": "37d769c6140c31eae0668f59f799f5ccf3f937adb41fafe5119ac540da6d844c"
+    },
+    {
+      "path": "docs/priority-audit-zh.txt",
+      "bytes": 8114,
+      "sha256": "20e9384266ce24219329356fda98f46579af334a7c1e1633f12b95180035f363"
+    },
+    {
+      "path": "docs/priority-evidence.json",
+      "bytes": 4620,
+      "sha256": "321c647ac8a9a08347ed2e1b3b037b5bd75f156dab4bc85c200d8a2b87a1adb3"
+    },
+    {
+      "path": "docs/priority-notes-en.txt",
+      "bytes": 5304,
+      "sha256": "6da07ce2356fd1b3fc265fafc2effff426474d0345c3fd433fee4ce211c4d440"
+    },
+    {
+      "path": "paper/packing-median-en.pdf",
+      "bytes": 97416,
+      "sha256": "65568350d51576d704998015c83889c19122af35a5133aae3276ce32ddeb28de"
+    },
+    {
+      "path": "paper/packing-median-en.tex",
+      "bytes": 18305,
+      "sha256": "18d7f2922df26ee26b6e2ece1e224f90d96fe0294245aacbddece5ac5f88acea"
+    },
+    {
+      "path": "paper/packing-median-zh.pdf",
+      "bytes": 306850,
+      "sha256": "64f5c7636870301791cbb4215455fa343a722fb54c3fc4889f980cd6d080a074"
+    },
+    {
+      "path": "paper/packing-median-zh.tex",
+      "bytes": 12290,
+      "sha256": "d81285fd3cc2e8a45a013d206464073949b7fe552898a5a24672dd7286a17e4c"
+    },
+    {
+      "path": "README.md",
+      "bytes": 4644,
+      "sha256": "a225c3477cda72b3c107864e228f8a1be11b5c9fa22b195c1aaad995d757c9ad"
+    },
+    {
+      "path": "verification/requirements.txt",
+      "bytes": 14,
+      "sha256": "efa65e03bb9a7ddc7ec3c816311cbff309ca3156f7f18b06a1f1fcf83bd0ea8d"
+    },
+    {
+      "path": "verification/verification-results.json",
+      "bytes": 628,
+      "sha256": "d9624f96ca4dae767a1bbd0211eac2a8409e2c9eed4eeee2fa3fed6e6d1630c2"
+    },
+    {
+      "path": "verification/verify_results.py",
+      "bytes": 3393,
+      "sha256": "ecdd87b1d0913e65002669d9e328abc9e79f7442c78044259e14d681e6d4fe6c"
+    }
+  ],
+  "note": "Checksums refer to repository bytes after LF text normalization. This manifest excludes itself."
+}
