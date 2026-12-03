@@ -1,0 +1,469 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=23mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,graphicx,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\U}{U_*}
+\setlength{\parskip}{0.18em}
+\makeatletter
+\newenvironment{inlinefigure}{\par\noindent\begin{minipage}{\linewidth}\def\@captype{figure}}{\end{minipage}\par}
+\newenvironment{inlinetable}{\par\noindent\begin{minipage}{\linewidth}\def\@captype{table}}{\end{minipage}\par}
+\makeatother
+\hypersetup{pdftitle={Minimum First-Moment Packings of Five and Seven Points and Sharp Cone-Potential Bounds},pdfauthor={Jingdian Liu}}
+\title{Minimum First-Moment Packings of Five and Seven Points\protect\\and Sharp Cone-Potential Bounds}
+\author{Jingdian Liu\\[0.3em]
+\small City University of Hong Kong (Dongguan)\\
+\small Dongguan, Guangdong, China\\
+\small\href{mailto:72515150@cityu-dg.edu.cn}{72515150@cityu-dg.edu.cn}}
+\date{December 3, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For planar point sets with mutual Euclidean distances at least one, let $f(k)$ be the minimum total distance to a free center. We determine $f(5)$ as an explicitly specified algebraic number, $3.8975484432\ldots$, and classify its unique optimal packing up to isometry and relabeling. The proof excludes contact leaves analytically, reduces the remaining global problem to unit five-cycles, and covers a two-parameter family by an exact rational certificate. A quantitative local exclusion near the optimal packing follows from positive contact balance and an inverse rigidity matrix. The certificate has 8,148 nodes and admits two replays with separate interval-arithmetic implementations using only the Python standard library. Further geometric arguments yield $4.92<f(6)\leq5$ and $f(7)=6$, with a unique seven-point equality configuration. We also determine the sharp truncated linear-potential constant for every support radius $0\leq R\leq\sqrt5/2$. Its four attained branches correspond to a single point, an equilateral triangle, a rhombus, and a hexagonal flower. The resulting first-moment problem differs from classical all-pairs distance-power sums and centroidal second-moment packings.
+\end{abstract}
+
+\noindent\textbf{Keywords:} finite packing; geometric median; distance sum; contact graph; computer-assisted proof; cone potential.
+
+\noindent\textbf{Mathematics Subject Classification (2020):} 52C15; 52C25; 65G30.
+
+\section{Definitions and principal results}
+A finite planar point set is \emph{separated} if distinct points have mutual Euclidean distances at least one. Define
+\[
+ f(k)=\min_{A,P}\sum_{i=1}^k\norm{A_i-P},\qquad f(0)=0,
+ \qquad \CC(R)=\sup_{A,P}\sum_{a\in A}(R-\norm{a-P})_+,
+\]
+where the demand points $A_i$ and the center $P\in\R^2$ are free, and $(x)_+=\max(x,0)$. The minima exist: fix $P=0$; any bounded cost sublevel set has bounded point coordinates and closed separation constraints.
+
+Put $h=\sqrt3/2$ and let $t_*$ be the unique zero in $(0,h)$ of
+\begin{equation}\label{eq:t}
+ 1+\frac{2t}{\sqrt{1+t^2}}+
+       \frac{2(t-h)}{\sqrt{1/4+(h-t)^2}}=0.
+\end{equation}
+Define
+\begin{equation}\label{eq:U}
+ \U=t_*+2\sqrt{1+t_*^2}+2\sqrt{1/4+(h-t_*)^2}.
+\end{equation}
+
+\begin{theorem}[Five-point optimum, with finite computation]\label{thm:five}
+One has
+\[
+ \boxed{f(5)=\U=3.89754844321216550356\ldots.}
+\]
+Up to isometry and relabeling, the unique optimal point set is
+\begin{equation}\label{eq:packing}
+ A_* = \{(0,0),(1,0),(-1,0),(1/2,h),(-1/2,h)\}.
+\end{equation}
+Its unique optimal center is $(0,t_*)$, where $t_*=0.27380986155767349\ldots$.
+\end{theorem}
+
+Figure~\ref{fig:packings} displays the two optimal packings. The two further analytic conclusions, using Theorem~\ref{thm:five}, are
+\begin{equation}\label{eq:sixseven}
+ \boxed{\frac{123}{25}<f(6)\leq5,\qquad f(7)=6.}
+\end{equation}
+The seven-point optimizer is uniquely a center point and the vertices of a unit regular hexagon, up to isometry and relabeling. The exact value of $f(6)$ is not asserted.
+
+\begin{theorem}[Four exact potential regimes]\label{thm:cone}
+With $\tau=(5-\sqrt3)/3$, one has
+\begin{equation}\label{eq:cone}
+ \boxed{\CC(R)=\begin{cases}
+ R,&0\leq R\leq\sqrt3/2,\\
+ 3R-\sqrt3,&\sqrt3/2\leq R\leq1,\\
+ 4R-1-\sqrt3,&1\leq R\leq\tau,\\
+ 7R-6,&\tau\leq R\leq\sqrt5/2.
+ \end{cases}}
+\end{equation}
+Each value is attained: the respective constructions are one point at the center, a unit equilateral triangle, a unit-edge rhombus, and the seven-point hexagonal flower.
+\end{theorem}
+
+Distance sums have a substantial history in finite packing. Ruda~\cite{Ruda}, p.~216, Definition~14, already defined the sum of distances to a freely chosen reference point. Thus we do not claim a new formulation of that objective. Horv\'ath~\cite{Horvath} and Temesv\'ari~\cite{Temesvari} studied a different functional: sums over all pairs of points, rather than distances to an additional free center. Temesv\'ari's theorem covers distance powers $\nu\leq2$, $\nu\ne0$, for at most seven points. For $\nu=2$, the identity
+\[
+ \sum_{i<j}\norm{A_i-A_j}^2
+   =k\sum_i\norm{A_i-\overline A}^2,
+ \qquad \overline A=\frac1k\sum_i A_i,
+\]
+relates that problem to centroidal second moments. There is no corresponding identity that identifies the all-pairs first-power sum with our first moment about a geometric median.
+
+Second-moment penny packings were subsequently investigated by Graham and Sloane~\cite{GS}; Chow~\cite{Chow} gave an optimization algorithm within the triangular lattice. The familiar lattice shapes therefore do not by themselves constitute new constructions here. Our claims concern their unrestricted first-moment optimality, including equality classification. Related contact-graph, balance, rigidity, and interval methods occur in the unpublished preprint by J.~Ayala Hoffmann and F.~Henry Vilaxa, \emph{Second Moment Penny Packings via Rolling Spaces}, arXiv:2611.29844v1 (2026), \url{https://arxiv.org/abs/2611.29844}. We do not rely on its global theorems or historical priority statements.
+
+The cone-potential problem belongs to the classical Blichfeldt gauge framework~\cite{FK,FFV}. The contribution here is the exact constant for this specified family of truncated linear kernels on the stated radius interval. The analytic reductions and finite verification steps supporting all our claims are given below. No global bound is inferred from lattice optimization, a second-moment theorem, or a floating-point optimizer.
+
+\section{The five-point candidate and its positive balance}
+The ten squared pair distances in \eqref{eq:packing} are seven ones and $3,3,4$, so the set is feasible. The distance sum for fixed noncollinear points is strictly convex as a function of its center. Reflection symmetry therefore puts its unique minimizer on the vertical axis. Its cost there is
+\[
+ \Phi(t)=|t|+2\sqrt{1+t^2}+2\sqrt{1/4+(h-t)^2}.
+\]
+The right derivative at zero is $1-\sqrt3<0$, while the derivative at $h$ is positive. The derivative is strictly increasing on $(0,h)$, proving the existence and uniqueness used in \eqref{eq:t}.
+
+An algebraic specification is obtained by setting $q=2t_*/\sqrt{1+t_*^2}$. It is the unique solution in $(0,1)$ of
+\begin{equation}\label{eq:q}
+ \frac{2q}{\sqrt{4-q^2}}+\frac{q+1}{\sqrt{3-2q-q^2}}=\sqrt3.
+\end{equation}
+In particular, it lies in $(528/1000,529/1000)$, satisfies
+\[
+3q^8+12q^7-18q^6-84q^5+60q^4+192q^3-92q^2-128q+64=0,
+\]
+The minimum is given by
+\begin{equation}\label{eq:algebraic}
+ \U=\frac{q+4}{\sqrt{4-q^2}}+\frac2{\sqrt{3-2q-q^2}}.
+\end{equation}
+The unsquared equation \eqref{eq:q} specifies the relevant branch. The global proof only needs \eqref{eq:t}--\eqref{eq:U}, not a polynomial root calculation.
+
+Label the points of \eqref{eq:packing} as $O,X_+,X_-,Y_+,Y_-$. Translate their median to zero and write $u_i=(A_i-P_*)/\norm{A_i-P_*}$. Then $\sum_i u_i=0$. For every unit contact $ij$, there are positive coefficients satisfying
+\begin{equation}\label{eq:balance}
+ u_i=\sum_{j:ij\text{ is a contact}}\lambda_{ij}(A_i-A_j).
+\end{equation}
+Write $r_f=\sqrt{1+t_*^2}$ and $r_n=\sqrt{1/4+(h-t_*)^2}$. The four coefficient types are
+\begin{align*}
+ \lambda_{OX}&=\frac{1-t_*/(2h)}{r_f},&
+ \lambda_{OY}&=\frac1{2h},\\
+ \lambda_{XY}&=\frac{t_*}{h r_f},&
+ \lambda_{YY}&=\frac1{2r_n}-\frac1{4h}+\frac{t_*}{2h r_f}.
+\end{align*}
+Substitution proves \eqref{eq:balance}; its vertical equation at $Y_+$ is exactly \eqref{eq:t}. Rational interval checks, including the endpoint signs in \eqref{eq:t}, certify
+\begin{equation}\label{eq:bounds}
+ \begin{gathered}
+ 273/1000<t_*<275/1000,\qquad
+ 3897/1000<\U<\overline U:=3.8975484433<4,\\
+ .80<\lambda_{OX}<.83,\quad .57<\lambda_{OY}<.58,\quad
+ .30<\lambda_{XY}<.32,\quad .50<\lambda_{YY}<.52.
+ \end{gathered}
+\end{equation}
+For the upper bound, the rational center $t=27381/100000$ suffices. The lower bound on $\U$ follows by bisecting the unique root with rational intervals. All displayed decimal endpoints in \eqref{eq:bounds} are exact terminating rationals.
+
+\IfFileExists{figures/Fig1.pdf}{\begin{figure}[ht]
+\centering\includegraphics[width=.94\linewidth]{figures/Fig1.pdf}
+\caption{The five- and seven-point optimizers. Disk diameters are one. The red point is the geometric median. The five-point global conclusion uses the finite coverage certificate}\label{fig:packings}
+\end{figure}}{}
+
+\section{Analytic structural reductions for five points}
+At a geometric median distinct from all demand points, differentiation gives
+\begin{equation}\label{eq:median}
+ \sum_i\frac{A_i-P}{\norm{A_i-P}}=0.
+\end{equation}
+An optimizer of cost below four cannot have its median at a demand point, since the other four distances would each be at least one.
+
+\begin{lemma}[Circular compression]\label{lem:compression}
+Suppose $n\geq2$ angles on a circle have every consecutive circular gap at least $\alpha>0$, with $n\alpha\leq2\pi$. Relative to any chosen axis, they can be replaced by $n$ consecutive angles with gap exactly $\alpha$, so that, after matching, each angle's absolute value in $[-\pi,\pi]$ does not increase. Consequently,
+\begin{equation}\label{eq:resultant}
+ \left\lVert\sum_{i=1}^n e^{\mathrm i\theta_i}\right\rVert
+ \leq\frac{\sin(n\alpha/2)}{\sin(\alpha/2)}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Sort the angles in $[-\pi,\pi]$. If there are negative and nonnegative angles, keep the closest-to-zero angle on each side fixed, and shorten all gaps on its side to $\alpha$ by moving the farther angles toward zero. Write the two innermost angles as $-x,y$ with $x,y\geq0$. Their gap is at least $\alpha$. Decrease $x,y$, without making either negative, until $x+y=\alpha$. These moves only decrease absolute angles. The gap across the cut at $\pm\pi$ increases, and the final outside gap is $2\pi-(n-1)\alpha\geq\alpha$. If all angles are on one side, compress its gaps and move the resulting block toward zero until its nearest endpoint is zero. This also only decreases absolute angles.
+
+For \eqref{eq:resultant}, choose the axis along the original vector sum; its norm is the sum of the projections. Compression increases every cosine. The sum for a consecutive block has the form
+$[\sin(n\alpha/2)/\sin(\alpha/2)]\cos\gamma$, for a phase $\gamma$, and the prefactor is nonnegative. This gives the bound.
+\end{proof}
+
+\begin{lemma}[A point with four contacts]\label{lem:fourcontacts}
+If one of five separated points has unit distance to the other four, their cost about every center is at least $\U$. Equality is possible only for a packing congruent to \eqref{eq:packing}.
+\end{lemma}
+\begin{proof}
+Put the point with four contacts at the origin. Its neighbors lie on the unit circle, with angular gaps at least $\pi/3$. For a fixed center $P\ne0$, distance to $P$ on that circle is strictly increasing with absolute angle relative to the ray toward $P$. Lemma~\ref{lem:compression} moves the four neighbors to a consecutive block of gap $\pi/3$ without increasing the cost. The resulting five-point set is congruent to $A_*$. Its cost is at least $\U$. Equality requires that no angle moved toward the axis, so the original set was already such a block. If $P=0$, the cost is four, which exceeds $\U$.
+\end{proof}
+
+\begin{lemma}[Exclusion of contact leaves below four]\label{lem:leaf}
+At a locally minimizing separated five-point configuration of cost below four, with a jointly optimal center, every vertex of its unit-contact graph has degree at least two.
+\end{lemma}
+\begin{proof}
+Fix the median at zero; it is distinct from the points. An isolated point can be moved toward zero. If a point $A$ has only the contact $AB$, every velocity $v$ with $(A-B)\cdot v\geq0$ is feasible for sufficiently small positive time. First-order minimality implies $u_A=A/\norm A=A-B$, since both vectors have length one. Thus $B=(r-1)u_A$, where $r=\norm A$. If $r>1$, rotating $A$ slightly about $B$ strictly decreases its distance to zero, while preserving its sole contact and all other inequalities. If $r=1$, then $B=0$, already excluded. Hence $0<r<1$: the two points lie on opposite rays and their radii sum to one.
+
+Denote the smaller radius by $a\in(0,1/2]$, the other by $b=1-a$, and the corresponding positive-axis unit vector by $e$. The other three direction vectors sum to zero by \eqref{eq:median}, so they are $120$ degrees apart. For their cosines $c_i=u_i\cdot e$, one has $\sum c_i=0$, $\sum c_i^2=3/2$, and some $c_j\leq-1/2$. Separation from the point at $ae$ implies
+\[
+ r_i\geq F_a(c_i):=ac_i+\sqrt{1-a^2+a^2c_i^2}.
+\]
+Separation from $-be$ also gives $r_i\geq F_b(-c_i)$.
+
+For $c\leq-1/2$, put
+\[
+ D(c)=F_b(-c)-F_a(c)
+      =-c+\sqrt{1-b^2+b^2c^2}-\sqrt{1-a^2+a^2c^2}.
+\]
+The map $x\mapsto x^2/\sqrt{1-x^2+x^2c^2}$ is increasing on $(0,1)$, so $D'(c)\leq-1$. Moreover, concavity of $x\mapsto\sqrt{1-3x^2/4}$ gives
+\[
+ T:=\sqrt{1-3a^2/4}+\sqrt{1-3b^2/4}\geq3/2.
+\]
+Consequently
+\[
+ D(c)\geq D(-1/2)=\frac12-\frac{3(b-a)}{4T}\geq a.
+\]
+Using $\sqrt{1-z}\geq1-z$ for $z\in[0,1]$, the sum of the other three radii is at least
+\[
+ \sum_i F_a(c_i)+a\geq3-\frac32a^2+a>3.
+\]
+Adding the unit sum of the antipodal pair gives cost greater than four, a contradiction.
+\end{proof}
+
+\begin{lemma}[Contact graph reduction]\label{lem:graph}
+A global five-point optimizer with cost below four either has a vertex with four contacts or contains a unit five-cycle through all its points.
+\end{lemma}
+\begin{proof}
+Unit contact edges cannot cross: two independent crossing unit edges give, by strict triangle inequalities through the intersection, a pair of cross distances with sum less than two. A contact edge cannot pass through a third point either. Thus the contact drawing is planar.
+
+It is outerplanar in its given embedding. Otherwise a point $X$ is enclosed by a simple contact cycle. In a triangle $XAB$ where $AB=1$ and $XA,XB\geq1$, the angle at $X$ is at most $\pi/3$: for $r\geq t\geq1$, $r^2+t^2-rt\geq1$. Winding around $X$ would therefore require at least six cycle edges, impossible with five points.
+
+By Lemma~\ref{lem:leaf}, minimum degree is at least two, so the five-vertex graph is connected. If it has a cut vertex, each component after removing it has at least two vertices. There must be exactly two components of size two; their vertices require edges to each other and to the cut vertex. The cut vertex has four contacts. Otherwise the graph is two-connected, and the boundary of the outer face is a simple cycle through all five vertices.
+\end{proof}
+
+\section{Local rigidity and the finite global certificate}
+\subsection{A quantitative local exclusion}
+Normalize one contact to $A_0=(0,0)$, $A_1=(1,0)$. The five reference copies of $A_*$ in Table~\ref{tab:references} will be used; the remaining coordinates are denoted $C,D,E$.
+\begin{inlinetable}
+\centering
+\caption{Normalized reference packings and bounds for the local quadratic constant}\label{tab:references}
+\begin{tabular}{c|ccc|c}
+reference & $C$ & $D$ & $E$ & certified $K$ bound\\\hline
+1 & $(2,0)$ & $(3/2,h)$ & $(1/2,h)$ & $K<19$\\
+2 & $(2,0)$ & $(3/2,-h)$ & $(1/2,-h)$ & $K<19$\\
+3 & $(1/2,h)$ & $(-1/2,h)$ & $(-1,0)$ & $K<19$\\
+4 & $(3/2,h)$ & $(1/2,h)$ & $(-1/2,h)$ & $K<34$\\
+5 & $(1/2,h)$ & $(0,2h)$ & $(-1/2,h)$ & $K<34$
+\end{tabular}
+\end{inlinetable}
+For each reference, the other six contact rows form a $6\times6$ matrix $R$: the row for $ij$ sends a perturbation $\delta=(\delta C,\delta D,\delta E)$ to
+\[
+ a_{ij}=(A_i^*-A_j^*)\cdot(\delta A_i-\delta A_j),
+ \qquad \delta A_0=\delta A_1=0.
+\]
+The matrix is invertible over $\mathbb Q(\sqrt3)$, checked by exact multiplication in \texttt{local.py}. The coefficient bounds \eqref{eq:bounds} are transported with the vertex labels.
+
+\begin{lemma}[Certified local neighborhood]\label{lem:local}
+If a feasible five-point set has the normalized first contact above, lies at coordinate sup-norm distance less than $1/40$ from one of these references, and has cost at most $\U$ about some center, it equals that reference.
+\end{lemma}
+\begin{proof}
+Use the exact median directions of the reference. Convexity of each norm and $\sum u_i^*=0$ imply, for a configuration of cost at most $\U$,
+\[
+ 0\geq\sum_i u_i^*\cdot\delta A_i
+      =\sum_e\lambda_e a_e.
+\]
+The first fixed edge contributes zero. Feasibility gives $a_e\geq-\norm{\delta A_i-\delta A_j}^2/2$ for each of the six other reference contacts. For a row $r$ of $R^{-1}$ and a sign $s\in\{-1,1\}$ choose
+\[
+ M\geq\max\{0,\max_e(sr_e/\lambda_e)\},\qquad
+ w_e=M\lambda_e-sr_e\geq0.
+\]
+Then, for the corresponding coordinate of $\delta$,
+\begin{equation}\label{eq:localquad}
+ s\delta_k\leq\frac12\sum_e w_e\norm{\delta A_i-\delta A_j}^2.
+\end{equation}
+Writing $d=\norm\delta_\infty$, the right side is at most $Kd^2$. To certify $K$, replace $M,\lambda_e,r_e$ by outward bounds using \eqref{eq:bounds}, and maximize the resulting quadratic on $[-1,1]^6$. Its edge weights are nonnegative, so separate convexity puts the maximum at one of the $64$ corners. The code checks every row, both signs, all corners, the exact inverse identities, and the bounds in the table. In particular, $K<40$. For a coordinate achieving $d$, \eqref{eq:localquad} gives $d\leq Kd^2$. If $0<d<1/40$ this is impossible, so $d=0$.
+\end{proof}
+
+\subsection{Two parameters cover every remaining unit five-cycle}
+For a simple equilateral pentagon, some interior angle is at most $3\pi/5<2\pi/3$. Thus at least one two-edge diagonal has length at most $\sqrt3$. Choose that two-edge path as $A_0,E,D$ and write the other path $A_0,A_1,C,D$. Normalize $A_0=(0,0)$, $A_1=(1,0)$ and reflect, if needed, so $C$ is above the first edge. Separation of $A_0,C$ restricts the direction $\alpha$ of $A_1C$ to $[0,2\pi/3]$.
+
+Let $a=\tan(\alpha/2)\in[0,\sqrt3]\subset[0,7/4]$. Cover the direction of $CD$ by two rational half-angle charts:
+\[
+ c(x)=\frac{1-x^2}{1+x^2},\qquad s(x)=\frac{2x}{1+x^2},
+ \qquad CD=\sigma(c(b),s(b)),\quad b\in[-1,1],\quad\sigma=\pm1.
+\]
+Then
+\begin{equation}\label{eq:parameters}
+ \begin{split}
+ C&=(1+c(a),s(a)),\\
+ D&=C+\sigma(c(b),s(b)),\\
+ E&=\tfrac12D+\tfrac\epsilon2\sqrt{4/\norm D^2-1}\,JD,
+       \qquad\epsilon=\pm1,
+ \end{split}
+\end{equation}
+where $J(x,y)=(-y,x)$ and $1\leq\norm D^2\leq3$. Every relevant cycle is covered by the four rectangles $[0,7/4]\times[-1,1]$ with the two signs. The lower bound on $\norm D$ follows from separation, and the upper bound is ensured by the chosen diagonal. In particular, no singular circle-intersection case occurs.
+
+\subsection{Exact box exclusions and coverage}
+The certificate is a preorder listing of a binary forest with these four roots. Every internal record splits one parameter interval at its exact midpoint, listing the left child before the right. Every leaf is justified in one of three ways:
+\begin{enumerate}
+ \item An interval geometric test excludes separation or $1\leq\norm D^2\leq3$.
+ \item A rational dual vector proves cost greater than $\overline U$ throughout the box. Explicitly, the record supplies integer vectors $q_i$ and an integer $d>0$ with
+ \[
+   \sum_iq_i=0,\quad\norm{q_i}^2\leq d^2.
+ \]
+ For every center $P$,
+ \begin{equation}\label{eq:dualcertificate}
+ \sum_i\norm{A_i-P}\geq\frac1d\sum_iq_i\cdot A_i.
+ \end{equation}
+ The verifier checks a strict interval lower bound greater than $\overline U$ by integer cross multiplication.
+ \item The entire coordinate enclosure lies in the $1/40$ neighborhood of one reference. Lemma~\ref{lem:local} then handles the sublevel of cost at most $\U$. Such a leaf is not asserted to be empty.
+\end{enumerate}
+
+The stored forest has 8,148 nodes: 4,072 splits, 1,030 geometric leaves, 2,862 dual leaves, and 184 local leaves. Maximum depth is 22. There are no unresolved leaves. The verifier reconstructs all four roots, consumes each record, checks every split and leaf, and requires an empty pending-box stack at the end; the node count also satisfies $8148=2(4072)+4$.
+
+The first replayer, \path{verify.py}, uses dyadic intervals with $60$-bit integer endpoints and outward rounding. The second, \path{verify_fraction.py}, uses a separate interval engine: basic arithmetic uses exact fractions and square roots are enclosed with $120$-bit integer bounds. It also recomputes the local $K$ bounds in that arithmetic. Both replays pass. Their arithmetic needs no third-party packages or floating-point computation. The generator uses floating-point median estimates only to propose rational dual vectors; accepting a proposal always requires the exact inequalities in \eqref{eq:dualcertificate}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:five}]
+The candidate gives $f(5)\leq\U<4$. Take an attained global optimum. If it has four contacts at a vertex, Lemma~\ref{lem:fourcontacts} proves the claimed bound and equality classification. Otherwise Lemma~\ref{lem:graph} supplies a unit five-cycle. Its normalization is covered by \eqref{eq:parameters} and the verified forest. A geometric leaf cannot contain it. A dual leaf has cost greater than $\overline U>\U$. A local leaf, by Lemma~\ref{lem:local}, forces it to equal the reference packing. This proves $f(5)=\U$ and uniqueness up to isometry and relabeling. The center is unique by strict convexity.
+\end{proof}
+
+\section{Analytic six- and seven-point consequences}
+\begin{lemma}[A median radius constraint]\label{lem:radius}
+For $n\geq2$ separated points in any Euclidean dimension, suppose a geometric median is distinct from every point. Write $S=\sum r_i$ and $a=\min r_i$. If $0<a<1$, then
+\[
+ S^2\geq(n-1)^2-n(n-2)a^2.
+\]
+\end{lemma}
+\begin{proof}
+Put the median at zero, let $u_i=A_i/r_i$, and choose $r_1=a$. With $z_i=u_i\cdot u_1$, one has $\sum_{i\ne1}z_i=-1$. Separation yields
+$r_i\geq az_i+\sqrt{1-a^2+a^2z_i^2}$. The square-root function here is convex in $z_i$, so Jensen's inequality gives
+$S\geq(n-1)\sqrt{1-a^2+a^2/(n-1)^2}$.
+\end{proof}
+
+\begin{proposition}[A six-point bound]\label{prop:six}
+$123/25<f(6)\leq5$.
+\end{proposition}
+\begin{proof}
+For the upper bound take a center point and five of the six unit-hexagon neighbors. Suppose an optimal six-point packing has $S\leq123/25$. Its median cannot be a demand point, which would give $S\geq5$. Write $a$ for its smallest radius and $R$ for its largest. Lemma~\ref{lem:radius} and exact constant comparisons give
+\[
+ a>9/50,\qquad a\leq S/6\leq41/50.
+\]
+Deleting a farthest point and using Theorem~\ref{thm:five}, with \eqref{eq:bounds}, gives
+\[
+ R\leq S-f(5)<123/25-3897/1000=1023/1000=:R_0.
+\]
+Set $\alpha=\arccos(21/40)$ and $\beta=\arccos(7/16)$. The squared distance
+$r^2+t^2-2rt\cos\theta$ is separately convex in the radii. At $\cos\theta=21/40$, all four corners of $[9/50,R_0]^2$ give a value less than one. Thus every consecutive polar gap exceeds $\alpha$. At $\cos\theta=7/16$, all corners of $[9/50,41/50]\times[9/50,R_0]$ give a value less than one. Thus the two gaps incident to the smallest-radius point exceed $\beta$. All these are rational comparisons, checked in \texttt{derived\_checks.py}.
+
+Finally, $7/16<1-2(21/40)^2$ implies $\beta+2\alpha>\pi$. The six gaps would therefore sum to more than $2\beta+4\alpha>2\pi$, a contradiction.
+\end{proof}
+
+\begin{lemma}[Seven points in a small median disk]\label{lem:sevenmedian}
+If seven separated points have a geometric median and all radii are at most $\sqrt5/2$, that median coincides with a demand point.
+\end{lemma}
+\begin{proof}
+Suppose all radii are positive. At most one is less than $1/2$; remove a smallest-radius point. The other six radii lie in $[1/2,\sqrt5/2]$. Put $\gamma=\arccos(3/5)$. At angle $\gamma$, the squared-distance corner bounds for two such radii are
+\[
+ d^2\leq1\quad(R,R),\qquad
+ d^2\leq9/10\quad(R,1/2),\qquad d^2\leq1/5\quad(1/2,1/2),
+\]
+where $1\leq R\leq\sqrt5/2$; using the larger enclosing disk only weakens the bound. For angles below $\gamma$ every bound is strict, so these six directions have all circular gaps at least $\gamma$.
+
+Lemma~\ref{lem:compression} gives
+\[
+ \left\lVert\sum_{i=1}^6u_i\right\rVert
+ \leq\frac{\sin(3\gamma)}{\sin(\gamma/2)}
+ =\frac{44\sqrt5}{125}<1,
+\]
+since $\cos\gamma=3/5$ and $\sin\gamma=4/5$. But \eqref{eq:median} says that their sum is the negative of the removed unit direction, of norm one. This is a contradiction.
+\end{proof}
+
+\begin{proposition}[The seven-point optimum]\label{prop:seven}
+One has $f(7)=6$, uniquely attained by the hexagonal flower up to isometry and relabeling.
+\end{proposition}
+\begin{proof}
+The flower gives cost six. In a global optimizer with $S\leq6$, deleting a farthest point and using Proposition~\ref{prop:six} gives $R\leq S-f(6)<27/25<\sqrt5/2$. By Lemma~\ref{lem:sevenmedian}, the median is a demand point, so the other six radii are at least one, proving $S\geq6$. Equality forces all six radii to be one, and separation forces all six circular gaps to be $\pi/3$. This is the regular hexagon.
+\end{proof}
+
+\section{The sharp parametric potential}
+\begin{lemma}[Disk cardinalities]\label{lem:capacity}
+An open unit disk contains at most five separated points. A closed disk of radius $R$ with $1\leq R\leq\sqrt5/2$ contains at most seven.
+\end{lemma}
+\begin{proof}
+For six positive radii in an open unit disk there is a gap $\theta\leq\pi/3$. For the corresponding $1>r\geq t>0$,
+$d^2\leq r^2+t^2-rt\leq r^2<1$. A point at the center excludes every other point from the open unit disk.
+
+For eight points in the larger disk, at least seven radii are at least $1/2$. Two of their directions have gap at most $2\pi/7$. Concavity of cosine on $[\pi/4,\pi/3]$ gives
+\[
+ \cos(2\pi/7)\geq\frac{4\sqrt2+3}{14}>3/5.
+\]
+The corner bounds in Lemma~\ref{lem:sevenmedian} then make their distance strictly less than one.
+\end{proof}
+
+The elementary values needed here are
+\begin{equation}\label{eq:small}
+ f(1)=0,\quad f(2)=1,\quad f(3)=\sqrt3,\quad f(4)=1+\sqrt3.
+\end{equation}
+A self-contained proof is supplied in the appendix.
+
+\begin{proof}[Proof of Theorem~\ref{thm:cone}]
+Let $q$ count the points with positive contribution. Their total contribution is at most $qR-f(q)$. For $R\leq1$, Lemma~\ref{lem:capacity} gives $q\leq5$. The first four expressions are $R,2R-1,3R-\sqrt3,4R-1-\sqrt3$. The second is dominated by the first, and the fourth by the third. Since $f(5)>2+\sqrt3$, its expression is also dominated: for $R\leq\sqrt3/2$, $5R-f(5)<R$, and for $\sqrt3/2\leq R\leq1$, $5R-f(5)<3R-\sqrt3$. The point and equilateral triangle attain the two resulting branches.
+
+For $1\leq R\leq\sqrt5/2$, the capacity bound restricts $q$ to at most seven. Terms with $q<4$ are dominated by $4R-f(4)$. The remaining two possible intervening terms are strictly below the maximum of the four- and seven-point lines, because
+\[
+ f(5)>3897/1000>\frac{8+2\sqrt3}{3},\qquad
+ f(6)>123/25>\frac{13+\sqrt3}{3}.
+\]
+Indeed, these inequalities compare the lines at their crossing $\tau$; on either side, the slopes $5,6$ lie between $4,7$. The rhombus attains the four-point branch, and the hexagonal flower attains the seven-point branch. This proves \eqref{eq:cone}.
+\end{proof}
+
+\IfFileExists{figures/Fig2.pdf}{\begin{inlinefigure}
+\centering\includegraphics[width=.94\linewidth]{figures/Fig2.pdf}
+\caption{The four attained branches. The transition from four to seven points is exactly $(5-\sqrt3)/3$. The left panel shows the full interval and the right panel enlarges the final transition}\label{fig:cone}
+\end{inlinefigure}}{}
+
+The regimes are illustrated in Figure~\ref{fig:cone}. Equivalently, $B(\lambda):=\sup\sum_i(1-\lambda\norm{A_i-P})_+=\lambda\CC(1/\lambda)$ is determined throughout $\lambda\geq2/\sqrt5$:
+\[
+ B(\lambda)=\begin{cases}
+ 7-6\lambda,&2/\sqrt5\leq\lambda\leq1/\tau,\\
+ 4-(1+\sqrt3)\lambda,&1/\tau\leq\lambda\leq1,\\
+ 3-\sqrt3\lambda,&1\leq\lambda\leq2/\sqrt3,\\
+ 1,&\lambda\geq2/\sqrt3.
+ \end{cases}
+\]
+
+\section{Reproducibility}
+The source bundle includes the compressed forest, both replayers, the generator, exact constant checks, and all manuscript sources. From its root run
+\begin{verbatim}
+python verify.py
+python verify_fraction.py
+python derived_checks.py
+\end{verbatim}
+The replayers need only the Python standard library. The two engines are different arithmetic replays of the same mathematical certificate; they are not independent human reviews. The analytic structural lemmas and the local theorem are essential parts of the proof and are not replaced by a successful program exit. The result is a computer-assisted global proof; no formal theorem-prover verification is claimed.
+
+
+\section*{Statements and declarations}
+\paragraph{Funding.} The author received no specific funding for this research.
+\paragraph{Competing interests.} The author declares no competing interests.
+\paragraph{Data and code availability.} The complete finite certificate, its two exact-arithmetic replayers, the local rigidity calculations, constant checks, optional generator, figures, and manuscript source are supplied in the electronic supplementary material. The verification programs require only the Python standard library. A file manifest records SHA256 hashes, and the accompanying instructions specify the commands and the mathematical scope of each check.
+\paragraph{AI assistance.} OpenAI Codex was used in developing proof drafts, symbolic and numerical exploration, literature searches, and the generation and revision of verification programs and manuscript text. The exact-arithmetic computations are documented separately from the analytic arguments. AI assistance and successful program execution do not replace mathematical review; responsibility for the submitted article rests with the author.
+
+\appendix
+\section{The small one-center values}
+The first two values in \eqref{eq:small} follow from the triangle inequality. For three points, if a median is a vertex the cost is at least two; otherwise its directions are $120$ degrees apart. For ordered radii $x\leq y\leq z$, separation gives $x^2+xy+y^2\geq1$, and
+\[
+ (x+2y)^2=3(x^2+xy+y^2)+(y-x)(y+2x)\geq3.
+\]
+Thus the sum is at least $\sqrt3$, attained by a unit equilateral triangle.
+
+For four points in strictly convex cyclic order $A,B,C,D$, let their diagonals meet at $X$, and write $XA=a$, $XC=c$, $XB=b$, $XD=d$, $u=a+c$, $v=b+d$. The cosine rule gives
+\[
+ cd\,AB^2+ad\,BC^2+ab\,CD^2+bc\,DA^2=uv(ac+bd).
+\]
+The sides are at least one and the weights sum to $uv$, so $ac+bd\geq1$. Thus $u^2+v^2\geq4$, while $u,v\geq1$ implies $uv\geq u+v-1$. For $T=u+v$,
+\[
+ 4\leq u^2+v^2\leq(T-1)^2+1,
+\]
+giving $T\geq1+\sqrt3$. The cost about any center is at least the sum of the two diagonals.
+
+If the points are not strictly convex, one lies in the convex hull of the other three. Two rays from that point to the others have an angle at least $120$ degrees (or are opposite on the boundary). Their endpoints, both at distance at least one from that point, are at distance at least $\sqrt3$. Pair these endpoints and pair the other two points; the triangle inequality again gives cost at least $1+\sqrt3$. The rhombus $(\pm1/2,0),(0,\pm h)$ attains equality.
+
+\begin{thebibliography}{9}
+\bibitem{Ruda} M. Ruda,
+\emph{Investigations related to the compactness of systems of figures} (in Hungarian),
+A Magyar Tudom\'anyos Akad\'emia Matematikai \'es Fizikai Tudom\'anyok Oszt\'aly\'anak K\"ozlem\'enyei \textbf{23}(3--4), 203--237.
+The repository catalogs the volume as 1977; the scanned article footers read 1974.
+\url{https://real.mtak.hu/188009/}.
+\bibitem{Horvath} J. Horv\'ath,
+\emph{A minimum problem on sums of distances} (in Hungarian),
+Matematikai Lapok \textbf{20} (1969), 25--37.
+\url{https://real-j.mtak.hu/9367/}.
+\bibitem{Temesvari} \'A. Temesv\'ari,
+\emph{On the extremum of power sums of distances} (in Hungarian),
+Matematikai Lapok \textbf{25} (1974), 329--342.
+\url{https://real-j.mtak.hu/9373/}.
+\bibitem{GS} R.~L. Graham and N.~J.~A. Sloane,
+\emph{Penny-packing and two-dimensional codes}, Discrete Comput. Geom. \textbf{5} (1990), 1--11.
+\url{https://doi.org/10.1007/BF02187775}.
+\bibitem{Chow} T.~Y. Chow,
+\emph{Penny-packings with minimal second moments}, Combinatorica \textbf{15} (1995), 151--158.
+\url{https://timothychow.net/penny.pdf}.
+\bibitem{FK} G. Fejes T\'oth and W. Kuperberg,
+\emph{Blichfeldt's density bound revisited}, Math. Ann. \textbf{295} (1993), 721--727.
+\url{https://doi.org/10.1007/BF01444913}.
+\bibitem{FFV} G. Fejes T\'oth, F. Fodor, and V. V\'igh,
+\emph{The packing density of the $n$-dimensional cross-polytope}, Discrete Comput. Geom. \textbf{54} (2015), 182--194.
+\url{https://www.math.u-szeged.hu/~vigvik/preprints/blichfeldt.pdf}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,4 @@
+020287d40373e5a4949f326d22129c8bbcc2ee9eafc121960355ad24fc5c5c22  packing-median-dcg-manuscript.pdf
+6f112ab6cf829eb3b13cc39d760d57628b034093c4a21032cc309d30192bdc6c  packing-median-dcg-manuscript.tex
+7ab910ca3e27c7ddcfc1fbb10ee57bd193493a492efa15e31288327ade40c1ba  packing-median-dcg-source.zip
+128aff264a049fc00fc643d229d502d44d6be950ba6599c780998fdde436ab92  packing-median-dcg-supplement.zip
